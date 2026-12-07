@@ -38,18 +38,20 @@ if(G&&!rm){G.registerPlugin(ScrollTrigger);
 const pn=$('#pn'),o={v:0},tl=G.timeline();
 tl.from('.pb .bb',{scaleX:0,transformOrigin:'0 50%',duration:.8,stagger:.12,ease:'power3.out'}).to(o,{v:100,duration:.9,ease:'power1.inOut',onUpdate:()=>pn.textContent=Math.round(o.v)},0).to('#pl .br',{scaleX:1,duration:.9,ease:'power1.inOut'},0)
 .to('#pl',{yPercent:-100,duration:.8,ease:'power4.inOut'},'+=.1')
-.from('h1 .sl>span',{yPercent:110,duration:1.1,stagger:.12,ease:'power4.out'},'-=.3').from('.card',{y:60,opacity:0,duration:1,ease:'power3.out'},'-=.8').from('.hb>*,.m:first-child',{y:30,opacity:0,stagger:.1,duration:.8},'-=.7');
+.from('h1 .sl>span',{yPercent:110,duration:1.1,stagger:.12,ease:'power4.out'},'-=.3').from('.card',{y:60,opacity:0,duration:1,ease:'power3.out'},'-=.8').from('.hb>*',{y:30,opacity:0,stagger:.1,duration:.8},'-=.7');
 $$('[data-sp]').forEach(h=>G.from(h.querySelectorAll('.wd>span'),{yPercent:110,duration:.9,stagger:.05,ease:'power4.out',scrollTrigger:{trigger:h,start:'top 88%',once:true}}));
 G.utils.toArray('.facts div,.ji,.hl div,.kc').forEach(e=>G.from(e,{y:50,opacity:0,duration:.8,ease:'power3.out',scrollTrigger:{trigger:e,start:'top 90%',once:true}}));
 G.to('.orb',{yPercent:40,scrollTrigger:{trigger:'#home',scrub:true,start:'top top',end:'bottom top'}});
 
 G.to('#ri',{scaleY:1,ease:'none',scrollTrigger:{trigger:'.st',start:'top 60%',end:'bottom 60%',scrub:true}});
-st.forEach(s=>ScrollTrigger.create({trigger:s,start:'top 62%',end:'bottom 62%',onToggle:x=>s.classList.toggle('on',x.isActive)}));
+st.forEach(s=>ScrollTrigger.create({trigger:s.querySelector('.c'),start:'top 62%',end:'bottom 62%',onToggle:x=>s.classList.toggle('on',x.isActive)}));
 G.to('#jt',{'--p':'100%',ease:'none',scrollTrigger:{trigger:'#jt',start:'top 75%',end:'bottom 60%',scrub:true}});
-const mm=G.matchMedia();mm.add('(min-width:901px)',()=>{const tr=$('#tr');G.to(tr,{x:()=>-(tr.scrollWidth-innerWidth+22),ease:'none',scrollTrigger:{trigger:'#work',pin:true,scrub:.7,start:'top top',end:()=>'+='+(tr.scrollWidth-innerWidth),invalidateOnRefresh:true}});
+const mm=G.matchMedia();mm.add('(min-width:901px)',()=>{const tr=$('#tr');G.to(tr,{x:()=>-(tr.scrollWidth-innerWidth+22),ease:'none',scrollTrigger:{trigger:'#work',pin:true,refreshPriority:1,scrub:.7,start:'top top',end:()=>'+='+(tr.scrollWidth-innerWidth),invalidateOnRefresh:true}});
 });
 }else{$('#pl').style.display='none';st.forEach(s=>s.classList.add('on'))}
 setTimeout(()=>{if(!G)$('#pl').style.display='none'},400);
 /* cursor + magnetic */
 if(!touch&&!rm){const c=$('#cu');addEventListener('mousemove',e=>{c.style.opacity=1;c.style.transform=`translate(${e.clientX-7}px,${e.clientY-7}px)`});$$('a,button:not(.ib),.pj,.ch span').forEach(e=>{e.addEventListener('mouseenter',()=>c.classList.add('h'));e.addEventListener('mouseleave',()=>c.classList.remove('h'))});
 $$('.btn').forEach(b=>{b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.2}px,${(e.clientY-r.top-r.height/2)*.3}px)`});b.addEventListener('mouseleave',()=>b.style.transform='')})}
+/* recalculate scroll triggers once the pinned gallery spacing exists */
+if(window.ScrollTrigger){const rf=()=>ScrollTrigger.refresh();if(document.readyState==='complete')setTimeout(rf,100);else addEventListener('load',()=>setTimeout(rf,150));document.fonts&&document.fonts.ready.then(()=>setTimeout(rf,100))}

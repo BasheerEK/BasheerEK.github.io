@@ -140,3 +140,10 @@ input::placeholder,textarea::placeholder{color:rgba(23,23,21,.6)}input:focus,tex
 #cu{position:fixed;left:0;top:0;width:14px;height:14px;border-radius:50%;background:var(--lime);mix-blend-mode:difference;pointer-events:none;z-index:90;opacity:0;transition:width .25s,height .25s,margin .25s}
 #cu.h{width:60px;height:60px;margin:-23px 0 0 -23px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* audit fixes */
+.ab .big{color:var(--ink)}
+.kc:nth-child(3){grid-column:span 8}.kc:nth-child(4){grid-column:span 4}
+.soc a{padding:10px 2px}
+@media(max-width:860px){.kc:nth-child(n){grid-column:span 12}h1 .sl .o{-webkit-text-stroke:0!important;color:var(--at)}}
+@media(max-width:560px){#home .w>.m:first-child{flex-direction:column!important;gap:4px}}
