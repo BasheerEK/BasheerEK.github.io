@@ -56,12 +56,6 @@ $$('.btn').forEach(b=>{b.addEventListener('mousemove',e=>{const r=b.getBoundingC
 /* recalculate scroll triggers once the pinned gallery spacing exists */
 if(window.ScrollTrigger){const rf=()=>ScrollTrigger.refresh();if(document.readyState==='complete')setTimeout(rf,100);else addEventListener('load',()=>setTimeout(rf,150));document.fonts&&document.fonts.ready.then(()=>setTimeout(rf,100))}
 
-/* Play with the numbers: arithmetic on the churn dashboard headline figures */
-(()=>{const r=document.getElementById('tgt');if(!r)return;const N=10000,A=20.37,fmt=n=>n.toLocaleString('en-US');
-const set=()=>{const t=+r.value;document.getElementById('pmark').style.left=(t/30*100)+'%';document.getElementById('tv').textContent=t.toFixed(1)+'%';
-const cur=Math.round(A/100*N),tg=Math.round(t/100*N),gap=cur-tg;document.getElementById('pa').textContent=fmt(cur);document.getElementById('pt').textContent=fmt(tg);
-document.getElementById('pg').innerHTML=gap>0?'About <em>'+fmt(gap)+'</em> fewer customers would need to leave to hit this target.':gap===0?'That is right where the dashboard sits today.':'Already better than this target by <em>'+fmt(-gap)+'</em> customers.'};
-r.addEventListener('input',set);set()})();
 /* Footer: the name as a live bar chart. Letters rise like bars and swell near the cursor. */
 (()=>{const nm=document.getElementById('nm');if(!nm)return;const L=[];
 ['MUHAMMED','BASHEER EK'].forEach(t=>{const d=document.createElement('div');d.className='ln';[...t].forEach(c=>{const i=document.createElement('i');i.textContent=c===' '?'\u00a0':c;i.setAttribute('aria-hidden','true');d.appendChild(i);L.push({el:i,s:0})});nm.appendChild(d)});
