@@ -55,3 +55,20 @@ if(!touch&&!rm){const c=$('#cu');addEventListener('mousemove',e=>{c.style.opacit
 $$('.btn').forEach(b=>{b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.2}px,${(e.clientY-r.top-r.height/2)*.3}px)`});b.addEventListener('mouseleave',()=>b.style.transform='')})}
 /* recalculate scroll triggers once the pinned gallery spacing exists */
 if(window.ScrollTrigger){const rf=()=>ScrollTrigger.refresh();if(document.readyState==='complete')setTimeout(rf,100);else addEventListener('load',()=>setTimeout(rf,150));document.fonts&&document.fonts.ready.then(()=>setTimeout(rf,100))}
+
+/* Play with the numbers: arithmetic on the churn dashboard headline figures */
+(()=>{const r=document.getElementById('tgt');if(!r)return;const N=10000,A=20.37,fmt=n=>n.toLocaleString('en-US');
+const set=()=>{const t=+r.value;document.getElementById('pmark').style.left=(t/30*100)+'%';document.getElementById('tv').textContent=t.toFixed(1)+'%';
+const cur=Math.round(A/100*N),tg=Math.round(t/100*N),gap=cur-tg;document.getElementById('pa').textContent=fmt(cur);document.getElementById('pt').textContent=fmt(tg);
+document.getElementById('pg').innerHTML=gap>0?'About <em>'+fmt(gap)+'</em> fewer customers would need to leave to hit this target.':gap===0?'That is right where the dashboard sits today.':'Already better than this target by <em>'+fmt(-gap)+'</em> customers.'};
+r.addEventListener('input',set);set()})();
+/* Footer: the name as a live bar chart. Letters rise like bars and swell near the cursor. */
+(()=>{const nm=document.getElementById('nm');if(!nm)return;const L=[];
+['MUHAMMED','BASHEER EK'].forEach(t=>{const d=document.createElement('div');d.className='ln';[...t].forEach(c=>{const i=document.createElement('i');i.textContent=c===' '?'\u00a0':c;i.setAttribute('aria-hidden','true');d.appendChild(i);L.push({el:i,s:0})});nm.appendChild(d)});
+if(matchMedia('(prefers-reduced-motion:reduce)').matches){L.forEach(o=>o.el.style.transform='none');return}
+let px=null,last=0,t0=null,on=false,run=false;const sec=document.getElementById('contact');
+sec.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;px=e.clientX;last=performance.now()});sec.addEventListener('pointerleave',()=>px=null);
+const loop=()=>{if(!on){run=false;return}const now=performance.now(),act=px!==null&&now-last<2500;
+L.forEach((o,i)=>{const r=o.el.getBoundingClientRect();let x;if(act){const d=px-(r.left+r.width/2);x=.5*Math.exp(-(d*d)/(2*150*150))}else x=.1+.08*Math.sin(now/700+i*.55);
+const a=Math.min(1,Math.max(0,(now-t0-i*55)/500)),e=1-Math.pow(1-a,3);o.s+=(e*(1+x)-o.s)*.18;o.el.style.transform='scaleY('+Math.max(o.s,.001)+')'});requestAnimationFrame(loop)};
+new IntersectionObserver(es=>{on=es[0].isIntersecting;if(on){if(t0===null)t0=performance.now();if(!run){run=true;loop()}}},{threshold:.2}).observe(nm)})();
